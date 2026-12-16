@@ -1,0 +1,102 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Chat.App.MainWindow"
+        Title="Projeto 4 | Monitoramento de Chat"
+        Width="1120" Height="760" MinWidth="860" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="24">
+    <StackPanel Spacing="4">
+      <TextBlock Text="PROGRAMAÇÃO PARALELA E DISTRIBUÍDA"
+                 FontSize="11" FontWeight="Bold" Foreground="#72B8FF" />
+      <TextBlock Text="Chat monitorado" FontSize="28" FontWeight="Bold" />
+      <TextBlock Text="Usuários → Sockets → Espião → gRPC → ActiveMQ → Mediador"
+                 Foreground="#A1B2C7" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="360,*" Margin="0,20,0,14">
+      <Border Padding="18" Margin="0,0,10,0" Background="#121E2E"
+              BorderBrush="#27384E" BorderThickness="1" CornerRadius="12">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Configuração" FontSize="20" FontWeight="SemiBold" />
+            <StackPanel Spacing="5">
+              <TextBlock Text="Papel" />
+              <ComboBox x:Name="RoleInput" SelectedIndex="0">
+                <ComboBoxItem Content="Espião (servidor do chat)" />
+                <ComboBoxItem Content="Usuário do chat" />
+                <ComboBoxItem Content="Mediador (assinante)" />
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="5">
+              <TextBlock Text="Nome do usuário" />
+              <TextBox x:Name="NameInput" Text="Usuário 1" />
+            </StackPanel>
+            <StackPanel x:Name="HostSettings" Spacing="5">
+              <TextBlock Text="Endereço do espião (usuário)" />
+              <TextBox x:Name="HostInput" Text="127.0.0.1" />
+            </StackPanel>
+            <StackPanel Spacing="5">
+              <TextBlock Text="Porta TCP" />
+              <TextBox x:Name="PortInput" Text="5050" />
+            </StackPanel>
+            <StackPanel x:Name="SpySettings" Spacing="8">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Palavras suspeitas (separadas por vírgula)" />
+                <TextBox x:Name="KeywordsInput" Text="fraude, golpe, urgente"
+                         TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Endpoint gRPC" />
+                <TextBox x:Name="RpcInput" Text="http://127.0.0.1:50051" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel x:Name="MediatorSettings" Spacing="8">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Endereço OpenWire do ActiveMQ" />
+                <TextBox x:Name="BrokerInput" Text="tcp://127.0.0.1:61616" />
+              </StackPanel>
+              <StackPanel Spacing="5">
+                <TextBlock Text="Tópico" />
+                <TextBox x:Name="TopicInput" Text="chat.alertas" />
+              </StackPanel>
+            </StackPanel>
+            <Grid ColumnDefinitions="*,Auto">
+              <Button x:Name="StartButton" Content="Iniciar espião"
+                      Background="#4D9CFF" Foreground="#071426" />
+              <Button x:Name="StopButton" Grid.Column="1" Content="Parar"
+                      Margin="8,0,0,0" IsEnabled="False" />
+            </Grid>
+            <TextBlock x:Name="StatusText" Text="Pronto." TextWrapping="Wrap"
+                       Foreground="#A1B2C7" />
+            <Border x:Name="ErrorPanel" Background="#3A2028" BorderBrush="#9A4350"
+                    BorderThickness="1" CornerRadius="8" Padding="10" IsVisible="False">
+              <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="#FFD5D8" />
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <Border Grid.Column="1" Margin="10,0,0,0" Padding="18"
+              Background="#121E2E" BorderBrush="#27384E" BorderThickness="1"
+              CornerRadius="12">
+        <Grid RowDefinitions="Auto,*">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Mensagens e notificações" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="Mensagens do chat são transmitidas pelo espião; alertas chegam pelo tópico."
+                       Foreground="#A1B2C7" TextWrapping="Wrap" />
+          </StackPanel>
+          <ListBox x:Name="HistoryList" Grid.Row="1" Margin="0,14,0,0"
+                   Background="#0B1523" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+      <TextBox x:Name="MessageInput" PlaceholderText="Digite uma mensagem para o chat"
+               IsEnabled="False" />
+      <Button x:Name="SendButton" Grid.Column="1" Content="Enviar"
+              Margin="8,0,0,0" IsEnabled="False"
+              Background="#4D9CFF" Foreground="#071426" />
+    </Grid>
+  </Grid>
+</Window>

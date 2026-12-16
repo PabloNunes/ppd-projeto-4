@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Chat.App/Chat.App.csproj" />
+    <Project Path="src/Chat.RpcService/Chat.RpcService.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Chat.Tests/Chat.Tests.csproj" />
+  </Folder>
+</Solution>

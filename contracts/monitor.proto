@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "Chat.Contracts";
+
+package chatmonitor;
+
+service ChatMonitor {
+  rpc PublishAlert (AlertRequest) returns (AlertReply);
+}
+
+message AlertRequest {
+  string sender = 1;
+  string content = 2;
+  string keyword = 3;
+  string timestamp_utc = 4;
+}
+
+message AlertReply {
+  bool accepted = 1;
+}
